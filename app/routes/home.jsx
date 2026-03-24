@@ -26,7 +26,12 @@ export async function loader() {
 export default function Home({ loaderData }) {
   return (
     <main className="max-w-5xl mx-auto mt-16">
-      <h1 className="font-bold text-5xl">Products</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="font-bold text-5xl">Products</h1>
+        <Link to="/products/new" className="bg-green-700 px-4 py-2 rounded-lg">
+          Create product
+        </Link>
+      </div>
       <div className="mt-8">
         {loaderData.length === 0 ? (
           <p>No products</p>

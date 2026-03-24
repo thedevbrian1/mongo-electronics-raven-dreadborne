@@ -10,3 +10,7 @@ export async function getElectronics() {
 export async function getElectronicByTitle(title) {
   return collection.findOne({ title });
 }
+
+export async function createProduct(product) {
+  return collection.insertOne(product);
+}
