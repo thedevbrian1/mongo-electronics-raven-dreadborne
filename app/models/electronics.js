@@ -6,3 +6,7 @@ let collection = db.collection("electronics");
 export async function getElectronics() {
   return collection.find().toArray();
 }
+
+export async function getElectronicByTitle(title) {
+  return collection.findOne({ title });
+}
