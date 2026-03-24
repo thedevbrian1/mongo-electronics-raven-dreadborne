@@ -14,3 +14,12 @@ export async function getElectronicByTitle(title) {
 export async function createProduct(product) {
   return collection.insertOne(product);
 }
+
+export async function updateProduct(product) {
+  return collection.updateOne(
+    { title: product.title },
+    {
+      $set: product,
+    },
+  );
+}
