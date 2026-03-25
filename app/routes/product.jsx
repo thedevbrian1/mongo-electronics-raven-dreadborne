@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { getElectronicByTitle } from "../models/electronics";
 
 export async function loader({ params }) {
@@ -10,14 +10,24 @@ export async function loader({ params }) {
 }
 
 export default function Product({ loaderData }) {
+  let navigate = useNavigate();
+
   return (
-    <main className="max-w-5xl mx-auto mt-16  ">
-      <Link
-        to={`/products/${loaderData.title}/edit`}
-        className="bg-green-700 hover:bg-green-500 active:scale-[.97] px-4 py-2 rounded-lg"
-      >
-        Edit product
-      </Link>
+    <main className="max-w-5xl mx-auto mt-16">
+      <div className="flex justify-between">
+        <button
+          onClick={() => navigate(-1)}
+          className="border border-gray-300 px-4 py-2 rounded-lg active:scale-[.97]"
+        >
+          Back
+        </button>
+        <Link
+          to={`/products/${loaderData.title}/edit`}
+          className="bg-green-700 hover:bg-green-500 active:scale-[.97] px-4 py-2 rounded-lg"
+        >
+          Edit product
+        </Link>
+      </div>
       <div className="grid lg:grid-cols-2 gap-8 mt-8">
         <div>
           <img

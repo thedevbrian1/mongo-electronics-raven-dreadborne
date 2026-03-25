@@ -1,4 +1,4 @@
-import { Form, redirect } from "react-router";
+import { Form, redirect, useNavigate } from "react-router";
 import { Input } from "../components/Input";
 import {
   deleteProduct,
@@ -51,9 +51,17 @@ export async function action({ request }) {
 
 export default function EditProduct({ loaderData }) {
   console.log({ loaderData });
+  let navigate = useNavigate();
+
   return (
     <main className="max-w-xl mx-auto mt-16">
-      <h1 className="font-bold text-5xl">Edit Product</h1>
+      <button
+        onClick={() => navigate(-1)}
+        className="border border-gray-300 px-4 py-2 rounded-lg active:scale-[.97]"
+      >
+        Back
+      </button>
+      <h1 className="font-bold text-5xl mt-8">Edit Product</h1>
       <Form method="post" className="space-y-4 mt-8">
         <div>
           <label htmlFor="title">Title</label>
