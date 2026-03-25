@@ -1,4 +1,4 @@
-import { client } from "../.server/mongo";
+import { client, ObjectId } from "../.server/mongo";
 
 let db = client.db("electronics");
 let collection = db.collection("electronics");
@@ -22,4 +22,10 @@ export async function updateProduct(product) {
       $set: product,
     },
   );
+}
+
+export async function deleteProduct(id) {
+  return collection.deleteOne({
+    _id: ObjectId.createFromHexString(id),
+  });
 }

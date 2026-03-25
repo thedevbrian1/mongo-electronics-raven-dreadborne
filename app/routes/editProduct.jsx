@@ -1,31 +1,56 @@
 import { Form, redirect } from "react-router";
 import { Input } from "../components/Input";
-import { getElectronicByTitle, updateProduct } from "../models/electronics";
+import {
+  deleteProduct,
+  getElectronicByTitle,
+  updateProduct,
+} from "../models/electronics";
 
 export async function loader({ params }) {
   let { title } = params;
 
   let product = await getElectronicByTitle(title);
 
-  return product;
+  let modifiedProduct = {
+    ...product,
+    id: product._id.toString(),
+  };
+
+  return modifiedProduct;
 }
 
 export async function action({ request }) {
   let formData = await request.formData();
 
-  let title = formData.get("title");
-  let price = formData.get("price");
-  let description = formData.get("description");
-  let imageSrc = formData.get("image-src");
+  let action = formData.get("_action");
 
-  //   TODO: Only update the fields that have changed
+  switch (action) {
+    case "update-product": {
+      let title = formData.get("title");
+      let price = formData.get("price");
+      let description = formData.get("description");
+      let imageSrc = formData.get("image-src");
 
-  await updateProduct({ title, price, description, imageSrc });
+      //   TODO: Only update the fields that have changed
 
-  return redirect(`/products/${title}`);
+      await updateProduct({ title, price, description, imageSrc });
+
+      return redirect(`/products/${title}`);
+    }
+    case "delete-product": {
+      let id = formData.get("id");
+
+      await deleteProduct(id);
+
+      return redirect("/");
+    }
+  }
+
+  return null;
 }
 
 export default function EditProduct({ loaderData }) {
+  console.log({ loaderData });
   return (
     <main className="max-w-xl mx-auto mt-16">
       <h1 className="font-bold text-5xl">Edit Product</h1>
@@ -60,11 +85,54 @@ export default function EditProduct({ loaderData }) {
 
         <button
           type="submit"
+          name="_action"
+          value="update-product"
           className="bg-green-700 hover:bg-green-500 active:scale-[.97] px-4 py-2 rounded-lg"
         >
           Save
         </button>
       </Form>
+
+      <div className="bg-red-200 p-8 mt-8 rounded-lg">
+        <p className="text-black font-bold">
+          This action is irreversible; proceed with caution!
+        </p>
+
+        <button
+          type="button"
+          command="show-modal"
+          commandfor="delete-dialog"
+          className="bg-red-700 hover:bg-red-500 active:scale-[.97] px-4 py-2 rounded-lg mt-4"
+        >
+          Delete product
+        </button>
+      </div>
+      <dialog
+        id="delete-dialog"
+        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-6 min-w-60 lg:min-w-96 rounded-xl"
+      >
+        <div className="flex justify-end">
+          <button
+            command="close"
+            commandfor="delete-dialog"
+            aria-label="close dialog"
+          >
+            X
+          </button>
+        </div>
+        <h2 className="mt-4">Are you sure you want to delete this product?</h2>
+        <Form method="post" className="mt-4">
+          <input type="hidden" name="id" value={loaderData.id} />
+          <button
+            type="submit"
+            name="_action"
+            value="delete-product"
+            className="bg-red-700 hover:bg-red-500 active:scale-[.97] px-4 py-2 rounded-lg"
+          >
+            Delete product
+          </button>
+        </Form>
+      </dialog>
     </main>
   );
 }
